@@ -31,13 +31,13 @@ internal class PauseUIController : IInitializable
 			hoverHintControllerHandler.CloneHoverHintController();
 			uiCreator.CreateFloatingScreen(Plugin.Settings.PauseUIPosition, Quaternion.Euler(Plugin.Settings.PauseUIRotation));
 			gridViewControllerParent = gridViewController.transform.parent.gameObject;
-			gridViewControllerParent?.SetActive(false);
+			if (gridViewControllerParent != null) gridViewControllerParent.SetActive(false);
 		}
 	}
 
 	public void PauseMenuOpened(PauseMenuManager pauseMenuManager) 
 	{
-		gridViewControllerParent?.SetActive(true);
+		if (gridViewControllerParent != null) gridViewControllerParent.SetActive(true);
 		uiCreator.ParentFloatingScreen(pauseMenuManager.transform);
 		sliceRecorder.ProcessSlices();
 		gridViewController.SetTileScores();
@@ -46,7 +46,7 @@ internal class PauseUIController : IInitializable
 	public void PauseMenuClosed() 
 	{
 		gridViewController.CloseModal(false);
-		gridViewControllerParent?.SetActive(false);
+		if (gridViewControllerParent != null) gridViewControllerParent.SetActive(false);
 	}
 
 	public void CleanUp()
