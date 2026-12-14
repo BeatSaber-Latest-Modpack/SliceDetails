@@ -7,8 +7,8 @@
     <PluginId>SliceDetails</PluginId>
     <PluginName>SliceDetails</PluginName>
     <Authors>ckosmic</Authors>
-    <Version>1.3.7</Version>
-    <GameVersion>1.42.0</GameVersion>
+    <Version>1.3.7+modpack.1</Version>
+    <GameVersion>1.46.0</GameVersion>
     <Description>View your average cuts per-angle per-grid position in the pause menu and completion screen.</Description>
     <!--<PluginIcon></PluginIcon>-->
     <ProjectSource>https://github.com/qqrz997/SliceDetails</ProjectSource>
