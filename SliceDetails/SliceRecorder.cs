@@ -67,6 +67,7 @@ internal class SliceRecorder : UnityEngine.Object, IInitializable, IDisposable
 		int noteIndex = (int)(noteGridPosition.y * 4 + noteGridPosition.x);
 
 		// No ME notes allowed >:(
+		if (noteController.noteData.cutDirection == NoteCutDirection.None) return;
 		if (noteGridPosition.x >= 4 || noteGridPosition.y >= 3 || noteGridPosition.x < 0 || noteGridPosition.y < 0) return;
 
 		Vector2 cutDirection = new Vector3(-noteCutInfo.cutNormal.y, noteCutInfo.cutNormal.x);
