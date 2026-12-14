@@ -12,6 +12,14 @@ internal class MenuTransitionsHelperPatch : IAffinity
 		this.pauseUIController = pauseUIController;
 	}
 
+	// The modal can't be closed anymore once the scene is being deactivated
+	[AffinityPrefix]
+	[AffinityPatch(typeof(MenuTransitionsHelper), nameof(MenuTransitionsHelper.HandleMainGameSceneDidFinish))]
+	internal void Prefix() 
+	{
+		if (Plugin.Settings.ShowInPauseMenu) pauseUIController.CloseModal();
+	}
+
 	[AffinityPostfix]
 	[AffinityPatch(typeof(MenuTransitionsHelper), nameof(MenuTransitionsHelper.HandleMainGameSceneDidFinish))]
 	internal void Postfix() 

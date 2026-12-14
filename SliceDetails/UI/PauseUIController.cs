@@ -49,6 +49,8 @@ internal class PauseUIController : IInitializable
 		if (gridViewControllerParent != null) gridViewControllerParent.SetActive(false);
 	}
 
+	public void CloseModal() => gridViewController.CloseModal(false);
+
 	public void CleanUp()
 	{
 		gridViewController.CloseModal(false);
