@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using BeatSaberMarkupLanguage.Attributes;
 using BeatSaberMarkupLanguage.Components;
 using BeatSaberMarkupLanguage.ViewControllers;
@@ -43,7 +42,6 @@ internal class GridViewController : BSMLAutomaticViewController
 	private readonly List<ClickableImage> tiles = [];
 	private readonly List<NoteUI> notes = [];
 	private SelectedTileIndicator? selectedTileIndicator;
-	private BasicUIAudioManager? basicUIAudioManager;
 
 	[UIAction("#post-parse")]
 	public void PostParse() 
@@ -125,9 +123,6 @@ internal class GridViewController : BSMLAutomaticViewController
 			notes.Add(uiNote);
 		}
 
-		basicUIAudioManager = Resources.FindObjectsOfTypeAll<BasicUIAudioManager>()
-			.First(x => x.isActiveAndEnabled);
-			
 		selectedTileIndicator = new GameObject("SelectedTileIndicator").AddComponent<SelectedTileIndicator>();
 		selectedTileIndicator.Initialize(assetLoader);
 		selectedTileIndicator.transform.SetParent(noteModal.transform, false);
@@ -172,8 +167,6 @@ internal class GridViewController : BSMLAutomaticViewController
 	[UIAction("#presentNotesModal")]
 	public void PresentNotesModal(PointerEventData eventData) 
 	{
-		basicUIAudioManager?.HandleButtonClickEvent();
-
 		int tileIndex = tiles.IndexOf(eventData.pointerPress.GetComponent<ClickableImage>());
 		selectedTileIndicator?.SetSelectedTile(tileIndex);
 		var tile = sliceProcessor.Tiles[tileIndex];
