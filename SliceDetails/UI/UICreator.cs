@@ -58,7 +58,7 @@ internal class UICreator
 
 	public void ParentFloatingScreen(Transform parent) 
 	{
-		floatingScreen?.transform.SetParent(parent);
+		if (floatingScreen != null) floatingScreen.transform.SetParent(parent);
 	}
 
 	private void OnHandleReleased(object sender, FloatingScreenHandleEventArgs args)

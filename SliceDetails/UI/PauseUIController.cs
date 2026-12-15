@@ -37,7 +37,10 @@ internal class PauseUIController : IInitializable
 
 	public void PauseMenuOpened(PauseMenuManager pauseMenuManager) 
 	{
-		if (gridViewControllerParent != null) gridViewControllerParent.SetActive(true);
+		// Other mods can still pause the game after the level finished, when the screen is already destroyed
+		if (gridViewControllerParent == null) return;
+
+		gridViewControllerParent.SetActive(true);
 		uiCreator.ParentFloatingScreen(pauseMenuManager.transform);
 		sliceRecorder.ProcessSlices();
 		gridViewController.SetTileScores();
